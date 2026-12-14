@@ -1,0 +1,27 @@
+// [tür, başlık, ipucu, örnek, görev]  ·  sıra = gün
+const DAYS = [
+['kod','İsimler belge gibidir','İyi bir isim, yorum ihtiyacını azaltır.','const d = 86400;            // ?\nconst SECONDS_PER_DAY = 86400;','Bir projende üç belirsiz ismi değiştir.'],
+['tasarim','8 piksel ritmi','Boşlukları 8’in katlarıyla kurmak düzeni tutarlı yapar.',':root {\n  --s1: 8px; --s2: 16px; --s3: 24px;\n}','Bir ekrandaki tüm boşlukları bu ölçeğe çek.'],
+['kod','Erken dön','İç içe koşullar yerine hatalı durumu baştan ele.','if (!user) return;\nif (!user.active) return;\nsend(user);','İç içe bir if bloğunu düzleştir.'],
+['tasarim','Kontrast','Normal boyutta metin için WCAG AA en az 4.5:1 kontrast ister.','color: #595959;\nbackground: #ffffff;  /* yaklaşık 7:1 */','Sitendeki en soluk metni ölç.'],
+['kod','Küçük commit','Her commit tek bir şeyi anlatsın.','git add -p\ngit commit -m "fix: boş e-posta kontrolü"','Bugünkü değişikliğini parçalara ayır.'],
+['tasarim','Satır uzunluğu','45–75 karakterlik satırlar rahat okunur.','p {\n  max-width: 65ch;\n  line-height: 1.6;\n}','Bir yazı sayfasını buna göre ayarla.'],
+['kod','Tek sorumluluk','Bir fonksiyonu anlatırken “ve” diyorsan bölmeyi düşün.','const user = validate(input);\nsave(user);\nnotify(user);','En uzun fonksiyonunu ikiye ayır.'],
+['tasarim','Hiyerarşi','Göz önce boyut, ağırlık ve boşluk farkını yakalar.','h1 { font-size: 3rem; }\np  { font-size: 1rem; }','Ekranına gözlerini kısarak bak: ilk ne görünüyor?'],
+['kod','Sırlar koda girmez','Anahtarları ortam değişkeninde tut.','# .gitignore\n.env','Depondaki açık anahtarları ara; bulursan iptal edip yenile.'],
+['tasarim','Az renk','Bir zemin, bir metin ve bir vurgu rengiyle başla.','--bg: #dce8ee;\n--ink: #14213d;\n--accent: #b3263e;','Paletindeki gereksiz bir rengi sil.'],
+['kod','Hatayı yutma','Boş catch bloğu sorunu görünmez yapar.','try { await save(); }\ncatch (e) {\n  console.error("Kayıt başarısız", e);\n}','Boş catch bloklarını bul.'],
+['tasarim','Dokunma alanı','Mobilde hedefleri yaklaşık 44–48 px yap.','button {\n  min-height: 48px;\n  min-width: 48px;\n}','Telefonunda en küçük düğmeni dene.'],
+['kod','Önce test et','Hatayı düzeltmeden önce onu yakalayan testi yaz.','test("boş liste 0 döner", () => {\n  expect(total([])).toBe(0);\n});','Son hatan için bir test ekle.'],
+['tasarim','Yakınlık','İlişkili öğeler birbirine yakın durur.','label { margin-bottom: 4px; }\n.field { margin-bottom: 24px; }','Bir formu bu kurala göre düzenle.'],
+['kod','Doğru veri yapısı','Sık arama yapıyorsan Set veya Map işini hızlandırır.','const ids = new Set(list);\nids.has(42);','Döngü içindeki bir includes çağrısını incele.'],
+['tasarim','Boş durum','Boş ekran, kullanıcıya sonraki adımı söylemeli.','<p>Henüz not yok.</p>\n<button>İlk notunu ekle</button>','Uygulamandaki bir boş ekranı yeniden yaz.'],
+['kod','Neden yorumu','Kod ne yaptığını gösterir; yorum nedenini anlatsın.','// API saniyede 5 isteğe izin veriyor\nawait sleep(200);','Gereksiz bir yorumu sil, gerekli birini ekle.'],
+['tasarim','Klavye dostu','Odak halkasını kaldırma, güzelleştir.',':focus-visible {\n  outline: 3px solid #f2b134;\n}','Sitende yalnızca Tab ile gez.'],
+['kod','Okunur README','Ne olduğu, nasıl çalıştığı ve bir örnek yeter.','# Proje adı\n## Kurulum\n## Kullanım','Eski bir depona README yaz.'],
+['tasarim','Net düğme metni','Düğme ne olacağını söylesin.','Tamam   ->  Dosyayı sil\nGönder  ->  Başvuruyu gönder','Üç belirsiz düğme metnini değiştir.'],
+['kod','Ölç, sonra hızlandır','Tahminle optimizasyon zaman kaybettirebilir.','console.time("liste");\nrender(items);\nconsole.timeEnd("liste");','Yavaş sandığın bir işi ölç.'],
+['tasarim','Hareketin amacı','Animasyon neyin değiştiğini anlatmalı.','@media (prefers-reduced-motion: reduce) {\n  * { animation: none; }\n}','Amacı olmayan bir animasyonu kaldır.'],
+['kod','Gözden geçirme iste','İkinci bir göz, senin alıştığın hataları görür.','git switch -c feature/takvim\ngit push -u origin feature/takvim','Bir arkadaşından pull request incelemesi iste.'],
+['tasarim','Yayınla','Bitmiş küçük bir iş, yarım kalan büyük fikirden öğreticidir.','git commit -m "feat: 24. kapı 🎄"\ngit push','Bu ay yaptığın bir şeyi paylaş.']
+];

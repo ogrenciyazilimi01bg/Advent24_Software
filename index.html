@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 Commit: Yazılım ve Tasarım Advent Takvimi</title>
+<meta name="description" content="Her gün bir kapı: yazılım ve tasarım üzerine 24 ipucu ve mini görev.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dce8ee;--ink:#14213d;--card:#fff;--red:#b3263e;--pine:#1f6f54;--gold:#f2b134;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a30;--ink:#e8f0f6;--card:#1a2946;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif;padding:clamp(20px,5vw,64px)}
+main,header,footer{max-width:1040px;margin:auto}
+h1{font-size:clamp(3rem,11vw,7.5rem);line-height:.9;letter-spacing:-.04em}
+header p{max-width:52ch;margin:18px 0}
+#graph{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+#graph i{width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--ink) 15%,transparent)}
+#graph i.done{background:var(--pine)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));grid-auto-flow:dense;gap:12px;margin-top:32px}
+.door{aspect-ratio:1;border:0;cursor:pointer;font:inherit;text-align:left;padding:12px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
+.door b{font-size:2.8rem;line-height:1}
+.door span{font:.72rem "JetBrains Mono",monospace}
+.door:hover{transform:translateY(-4px) rotate(-1deg)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.kod{background:#14213d;color:#9fe0c1;border-radius:10px;box-shadow:inset 0 22px #27385f;padding-top:30px}
+.tasarim{background:var(--c);color:#14213d;border-radius:2px;border-bottom:34px solid #fff}
+.door.locked{opacity:.45}
+.door.opened{outline:3px dashed var(--pine);outline-offset:-8px}
+.door.big{grid-column:span 2;grid-row:span 2}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+dialog{margin:auto;width:min(560px,92vw);border:0;border-radius:14px;padding:28px;background:var(--card);color:var(--ink)}
+dialog[open]{animation:open .4s ease-out}
+@keyframes open{from{transform:perspective(900px) rotateY(-75deg);opacity:0}}
+dialog::backdrop{background:#0e1a30cc}
+h2{font-size:2rem;line-height:1.1;margin-bottom:12px}
+pre{background:#14213d;color:#d5f5e6;padding:14px;border-radius:8px;overflow:auto;font:.82rem/1.6 "JetBrains Mono",monospace;margin:16px 0}
+#task{border-left:4px solid var(--red);padding-left:12px}
+.btn{font:inherit;padding:8px 18px;border:2px solid var(--ink);border-radius:99px;background:none;color:inherit;cursor:pointer;margin-top:18px}
+#msg{min-height:1.6em;font-weight:800}
+footer{margin-top:40px;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>24 Commit</h1>
+  <p>Aralık boyunca her gün bir kapı aç. Koyu kapılarda yazılım, renkli kartelalarda tasarım var. Her birinde bir ipucu ve küçük bir görev seni bekliyor.</p>
+  <div id="graph" aria-hidden="true"></div>
+  <p id="count"></p>
+  <p id="msg" role="status"></p>
+</header>
+<main id="grid"></main>
+<footer>İlerlemen yalnızca bu tarayıcıda saklanır.</footer>
+<dialog id="box" aria-labelledby="title">
+  <h2 id="title"></h2>
+  <p id="tip"></p>
+  <pre id="code"></pre>
+  <p id="task"></p>
+  <form method="dialog"><button class="btn">Kapıyı kapat</button></form>
+</dialog>
+<script src="days.js"></script>
+<script>
+const YEAR = 2026; // yeni sezon için burayı değiştir
+const preview = new URLSearchParams(location.search).has('preview');
+const KEY = 'advent-' + YEAR;
+const $ = id => document.getElementById(id);
+let opened = new Set();
+try { opened = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch {}
+
+const isOpen = n => preview || new Date() >= new Date(YEAR, 11, n);
+const order = [7,19,2,24,11,5,16,9,21,1,14,23,4,18,12,8,22,3,15,10,20,6,17,13];
+const colors = ['#f2b134','#ff8a7a','#8fd3b6','#9cc4ff','#d7b4f3'];
+
+function progress() {
+  $('graph').replaceChildren(...DAYS.map((_, i) => {
+    const s = document.createElement('i');
+    if (opened.has(i + 1)) s.className = 'done';
+    return s;
+  }));
+  $('count').textContent = `${opened.size}/24 kapı açıldı`;
+}
+
+order.forEach(n => {
+  const [type, title, tip, code, task] = DAYS[n - 1];
+  const el = document.createElement('button');
+  el.className = `door ${type}` + (n === 24 ? ' big' : '') +
+    (isOpen(n) ? '' : ' locked') + (opened.has(n) ? ' opened' : '');
+  el.style.setProperty('--c', colors[n % colors.length]);
+  el.innerHTML = `<b>${n}</b><span>${type === 'kod' ? '>_ yazılım' : 'tasarım'}</span>`;
+  el.setAttribute('aria-label', `${n} Aralık${isOpen(n) ? '' : ', kilitli'}`);
+  el.onclick = () => {
+    if (!isOpen(n)) {
+      $('msg').textContent = `Bu kapı ${n} Aralık'ta açılacak.`;
+      el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+      return;
+    }
+    $('msg').textContent = '';
+    $('title').textContent = `${n} Aralık: ${title}`;
+    $('tip').textContent = tip;
+    $('code').textContent = code;
+    $('task').textContent = 'Görev: ' + task;
+    $('box').showModal();
+    opened.add(n);
+    el.classList.add('opened');
+    try { localStorage.setItem(KEY, JSON.stringify([...opened])); } catch {}
+    progress();
+  };
+  $('grid').append(el);
+});
+progress();
+</script>
+</body>
+</html>
